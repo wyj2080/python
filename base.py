@@ -62,6 +62,10 @@ m.pop("key2")#删除key
 print(m)
 for k, v in m.items():
     print(k, v)
+#默认值dict，key有顺序dict
+from collections import defaultdict, OrderedDict
+m = defaultdict(lambda: "defaultDict")
+orderDict = OrderedDict()
 #set 就是没有值的dict {1,2,3}
 setTmp = set([3, 3, 2, 2, 0, 1])
 print(list(setTmp))
@@ -96,3 +100,65 @@ def func(x):
 func("")
 if 2 > 1:
     pass
+
+#过滤
+def filterAge(x):
+    return x > 10
+print(list(filter(filterAge, range(20))))
+
+#类
+class Item:
+    name = None
+    age = None
+    # __slots__ = ('name', 'age')  # 用tuple定义允许绑定的属性名称，仅本类
+    # def __init__(self, name, age, idCode): # 初始化对象
+    #     self.name = name
+    #     self.age = age
+    #     self.__idCode = idCode #私有变量
+    def exec(self):
+        print("exec", self.name)
+
+i = Item()
+i.name = "ddd"
+i.age=20
+i.exec()
+print(i.name)
+
+# try catch
+try:
+    tArr = [1, 2]
+    print(tArr[3])
+except Exception as e:
+    print("出现异常")
+    # import logging
+    # logging.exception(e)
+finally:
+    pass
+
+#文件操作
+try:
+    # with自带关闭，'rb' 二进制文件
+    with open('./test.txt', 'r') as file:
+        print(file.read())
+    with open('./test.txt', 'w') as file:
+        file.write("aaa")
+except Exception as e:
+    print(e)
+
+#日期时间
+from datetime import datetime, date, timedelta
+print(datetime.now())
+print(date.today())
+print(datetime.now().timestamp())
+dt = datetime(2025, 5, 1, 10, 20, 30)
+print(dt)
+#字符串转日期
+strDay = datetime.strptime('2025-6-1 16:20:02', '%Y-%m-%d %H:%M:%S')
+print(strDay)
+#日期转字符串
+dayStr = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+print(dayStr)
+now = datetime.now()
+print(now + timedelta(hours=1))
+print(now + timedelta(days=1))
+print(now + timedelta(days=1, hours=1))
