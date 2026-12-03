@@ -2,6 +2,29 @@
 name = "root"
 print(name)
 w1 = "h" + "a"
+# 6种标准数据类型，Number，String，bool，List，Tuple，Set，Dictionary
+
+
+# 单行注释，多行三个"""，或'''
+
+# 字符串
+ss = """第一行
+第二行
+第三行"""
+print(ss)
+ss = r"aaa/na\aa"
+print(ss)
+
+#一行多个
+s=1;ss=2;sss=3
+s, ss, sss = 1, 2, 3
+
+# 导入整个模块用.调用
+import logging
+logging.exception("eeee")
+
+# 从datetime模块导入后面两个
+from datetime import datetime, date
 
 #替换换行符
 print(w1, end = "\n")
@@ -18,8 +41,9 @@ if True:
 else:
     print("false")
 
-#整除向下取整
-print(-10//3)
+print(-10//3) #整除向下取整
+print(2**10) # 2的10次方
+
 #变量替换
 print("用户%s在%s买了%s件衣服" % ("A", "商店", "3"))
 
@@ -36,6 +60,7 @@ tuTmp = ["A", "B"]
 tuList2 = (1, 2, tuTmp)
 tuTmp.append("C")
 print(tuList2)
+print("list包含", 1 in [1,2,3])
 
 #for
 intArr = [1,2,3]
@@ -62,11 +87,11 @@ m.pop("key2")#删除key
 print(m)
 for k, v in m.items():
     print(k, v)
-#默认值dict，key有顺序dict
+#默认值dict， 3.7起key有顺序，比较dict用==，和OrderedDict区别是==时dict顺序不一样也能等上
 from collections import defaultdict, OrderedDict
 m = defaultdict(lambda: "defaultDict")
-orderDict = OrderedDict()
 #set 就是没有值的dict {1,2,3}
+print("set包含", 1 in {1,2,3})
 setTmp = set([3, 3, 2, 2, 0, 1])
 print(list(setTmp))
 
