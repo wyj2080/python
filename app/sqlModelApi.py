@@ -1,5 +1,5 @@
 from sqlmodel import Field, Session, SQLModel, create_engine, select
-from db_config import DATABASE_URL
+import env
 
 class Employ(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
@@ -7,7 +7,7 @@ class Employ(SQLModel, table=True):
     store_name: str
     age: int | None = None
 
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(env.DATABASE_URL, echo=True)
 
 def create_db_and_tables():
     SQLModel.metadata.create_all(engine)

@@ -11,4 +11,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # 生产环境启动命令（替代开发环境的 fastapi dev main.py）
-CMD ["fastapi", "run", "main.py", "--port", "8000"]
+CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
