@@ -1,16 +1,8 @@
-from sqlmodel import Field, Session, SQLModel, create_engine, select
+from sqlmodel import Session, create_engine, select
 import env
-
-class Employ(SQLModel, table=True):
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    store_name: str
-    age: int | None = None
+from server.employ.entity.employ import Employ
 
 engine = create_engine(env.DATABASE_URL, echo=True)
-
-def create_db_and_tables():
-    SQLModel.metadata.create_all(engine)
 
 def create_employs():
     employ1 = Employ(name="aa", store_name="s1")
@@ -27,9 +19,6 @@ def select_employs():
     with Session(engine) as session:
         statement = select(Employ)
         results = session.exec(statement)
-        for hero in results:
-            print(hero)
+        return list(results)
 
 
-# create_employs()
-select_employs()
